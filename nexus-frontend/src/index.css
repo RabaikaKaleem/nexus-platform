@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply font-sans text-ink-800 bg-ink-50 antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  h1 { @apply text-4xl font-bold; }
+  h2 { @apply text-2xl font-bold; }
+  h3 { @apply text-lg font-semibold; }
+  ::selection { @apply bg-brand-200 text-brand-900; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold
+           transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed
+           disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply btn bg-ink-900 text-white hover:bg-ink-800 shadow-soft hover:shadow-pop;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink-800 border-2 border-ink-200 hover:border-ink-300 hover:bg-ink-50;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-white hover:bg-accent-600 shadow-soft;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-700 hover:bg-ink-100;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-xl border-2 border-ink-200 bg-white px-4 py-3 text-sm
+           transition-colors focus:border-brand-500 focus:outline-none placeholder:text-ink-400;
+  }
+  .label {
+    @apply block text-sm font-semibold text-ink-800 mb-1.5;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-3xl border-2 border-ink-100 shadow-soft;
+  }
+  .card-hover {
+    @apply card transition-all hover:-translate-y-0.5 hover:shadow-pop hover:border-brand-200;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  /* Gradient text helper */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-brand-600 via-brand-500 to-accent-500;
+  }
+
+  /* Decorative dot pattern */
+  .dot-bg {
+    background-image: radial-gradient(rgba(124,58,237,0.15) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
